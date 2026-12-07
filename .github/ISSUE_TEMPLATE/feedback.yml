@@ -1,0 +1,31 @@
+name: TonalScript feedback
+description: Report a bug, suggest an improvement, share an AI result, or ask a question (English or 한국어).
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: What is this about? / 어떤 의견인가요?
+      options:
+        - Syntax, documentation, or example bug
+        - AI-generated TonalScript
+        - Feature suggestion
+        - Question or other feedback
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Feedback / 의견
+      description: Describe what you expected and what actually happened, or what you would like to see.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Example or steps / 예제 또는 재현 단계
+      description: Optional. Include a short TonalScript snippet or a sanitized AI prompt and output. Issues are public.
+  - type: input
+    id: version
+    attributes:
+      label: Version or environment / 버전 또는 환경
+      description: Optional. Editor version, browser, device, model, or a link to the documentation section.

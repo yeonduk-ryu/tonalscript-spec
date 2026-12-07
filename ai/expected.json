@@ -1,0 +1,107 @@
+{
+  "editorVersion": "0.15.118",
+  "referenceCommit": "3050c9a20bb72d88a701a46aa86587df927db451",
+  "passed": 5,
+  "warnings": 0,
+  "errors": 0,
+  "results": [
+    {
+      "file": "examples/drums.tonalscript.txt",
+      "exitCode": 0,
+      "report": {
+        "durationTicks": 3840,
+        "parts": [],
+        "rhythmEvents": 4,
+        "vocalSettings": null,
+        "tabParts": [],
+        "warnings": []
+      }
+    },
+    {
+      "file": "examples/guitar-tab.tonalscript.txt",
+      "exitCode": 0,
+      "report": {
+        "durationTicks": 3840,
+        "parts": [
+          {
+            "id": "G1",
+            "staffId": "G1",
+            "instrument": "guitar",
+            "pitchedEvents": 1,
+            "lyricEvents": 0
+          }
+        ],
+        "rhythmEvents": 0,
+        "vocalSettings": null,
+        "tabParts": [
+          "G1"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "file": "examples/piano-hands.tonalscript.txt",
+      "exitCode": 0,
+      "report": {
+        "durationTicks": 3840,
+        "parts": [
+          {
+            "id": "RH1",
+            "staffId": "RH1",
+            "instrument": "piano",
+            "pitchedEvents": 4,
+            "lyricEvents": 0
+          },
+          {
+            "id": "LH1",
+            "staffId": "LH1",
+            "pitchedEvents": 2,
+            "lyricEvents": 0
+          }
+        ],
+        "rhythmEvents": 0,
+        "vocalSettings": null,
+        "tabParts": [],
+        "warnings": []
+      }
+    },
+    {
+      "file": "examples/sfb.tonalscript.txt",
+      "exitCode": 0,
+      "report": {
+        "durationTicks": 3840,
+        "parts": [
+          {
+            "id": "1",
+            "staffId": "1",
+            "pitchedEvents": 8,
+            "lyricEvents": 0
+          }
+        ],
+        "rhythmEvents": 0,
+        "vocalSettings": null,
+        "tabParts": [],
+        "warnings": []
+      }
+    },
+    {
+      "file": "examples/soprano-lyrics.tonalscript.txt",
+      "exitCode": 0,
+      "report": {
+        "durationTicks": 7680,
+        "parts": [
+          {
+            "id": "S1",
+            "staffId": "S1",
+            "pitchedEvents": 8,
+            "lyricEvents": 8
+          }
+        ],
+        "rhythmEvents": 0,
+        "vocalSettings": null,
+        "tabParts": [],
+        "warnings": []
+      }
+    }
+  ]
+}

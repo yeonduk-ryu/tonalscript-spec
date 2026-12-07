@@ -1,0 +1,6 @@
+<title="Two Hands">
+<tempo=84> <4/4> <1=C>
+<m1>
+<piano>
+<rh> 1 2 3 5 |
+<lh> 1̣- 5̣- |

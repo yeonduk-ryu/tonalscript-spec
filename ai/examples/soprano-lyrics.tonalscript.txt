@@ -1,0 +1,6 @@
+<title="Morning Steps">
+<tempo=84> <4/4> <1=C>
+<m1>
+<s> 1 2 3 5 | 6 5 4 3 |
+<ch:s1> [C] | [Am] [F] |
+<ly:s1> 아 침 햇 살 | 창 을 열 면 |

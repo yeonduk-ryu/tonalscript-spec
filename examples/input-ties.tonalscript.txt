@@ -1,0 +1,9 @@
+Title: Ties, chords, triplets
+<tempo=80> <4/4> <1=C>
+# ~ on the receiving note ties it to the preceding equal pitch: 5_ 5~ joins an eighth and quarter.
+# [ ] sounds notes together, top to bottom: [531] is C major with G on top.
+# (1_2_3_) is an eighth-note triplet. Single stars write a slur: *1_2_*.
+<m1>
+<s> 5 5̲5̲̃ 4 3 | [531] [641] [752] [531] |
+(1̲2̲3̲) 4 (5̲4̲3̲) 2 | [531]- [7542]- |
+[531]--- |

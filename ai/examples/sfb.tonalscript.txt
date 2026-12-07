@@ -1,0 +1,4 @@
+<title="Four Functions">
+<tempo=84> <4/4> <1=C>
+<m1>
+<1> 19T18. 49S48. 59D58. 19T18. |

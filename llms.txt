@@ -1,0 +1,14 @@
+# TonalScript
+
+> TonalScript is an editable text notation for music. Use the same source to read, edit, play, or engrave a score in the TonalScript editor. This index describes a specification bundle, not a hosted API.
+
+- [Quickstart](QUICKSTART.md): A small verified subset for writing or editing a score.
+- [빠른 시작](QUICKSTART.ko.md): Korean quickstart.
+- [AI authoring prompt](AI_PROMPT.md): Copyable instructions for writing and editing.
+- [Language specification](SPECIFICATION.md): Detailed grammar and compatibility rules.
+- [TAB](UNIVERSAL_TAB_V1.md): Course order, tuning, and fret encodings.
+- [SFB conformance](conformance.json): Pitch and timing fixtures.
+- [First-score fixtures](ai/README.md): Short original scripts and expected engine results.
+- [Editor](https://app.tonalscript.com/editor/): Paste the text in Script and check Score and playback.
+- [License](https://creativecommons.org/publicdomain/zero/1.0/): CC0 applies to original materials in this repository, not to the app implementation.
+- [Feedback](https://github.com/yeonduk-ryu/tonalscript-spec/issues): Report notation, docs, or AI output problems with a minimal example.

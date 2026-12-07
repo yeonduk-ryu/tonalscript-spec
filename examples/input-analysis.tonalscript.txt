@@ -1,0 +1,8 @@
+Title: Analysis
+<tempo=80> <4/4> <1=C>
+# Chord names appear above the staff and Roman numerals below, worked out from the real notes.
+# The twelve phases: 5/3, 6/3, 6/4 · 7/3, 6/5, 4/3, 4/2 · 5/4, 5/2, 9/3 · 2/7, 4/7.
+<m1>
+<s> T. T, T: T’. |
+T’, T’: T’; T̃. |
+Ṫ. 2̇T. T\ T/ |

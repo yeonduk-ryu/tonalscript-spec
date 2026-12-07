@@ -1,0 +1,10 @@
+Title: Keys and minor
+<tempo=80> <4/4> <1=Am>
+# <1=G> or <1=Am> sets the key; numbers stay degrees of it, so the same tune moves with the key.
+# Minor is written literally from the major degrees: natural minor is 1 2 3b 4 5 6b 7b 1.
+# Harmonic minor raises the 7th back (7), melodic minor raises 6 and 7 going up.
+<m1>
+<s> 1̣ 2̣ 3̶̣ 4̣ | 5̣ 6̶̣ 7̶̣ 1 |
+1 7̶̣ 6̶̣ 5̣ | 4̣ 3̶̣ 2̣ 1̣ |
+1̣ 2̣ 3̶̣ 4̣ | 5̣ 6̶̣ 7̣ 1 |
+1̣ 2̣ 3̶̣ 4̣ | 5̣ 6̣ 7̣ 1 |

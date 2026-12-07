@@ -1,0 +1,293 @@
+{
+  "format": "TonalScript language conformance cases",
+  "grammar": "1.0",
+  "reference": "C major; 1 = C4; quarter = 960 ticks; notes = first-onset pitches; ticks = first chord duration; events records independent clocks when needed",
+  "cases": [
+    {
+      "input": "T",
+      "notes": [
+        67,
+        64,
+        60
+      ],
+      "ticks": 960
+    },
+    {
+      "input": "19T",
+      "notes": [
+        72,
+        67,
+        64
+      ],
+      "ticks": 960
+    },
+    {
+      "input": "5T1.",
+      "notes": [
+        67,
+        64,
+        60
+      ],
+      "ticks": 960
+    },
+    {
+      "input": "19T1.",
+      "notes": [
+        72,
+        67,
+        64,
+        60
+      ],
+      "ticks": 960
+    },
+    {
+      "input": "19T18.",
+      "notes": [
+        72,
+        67,
+        64,
+        48
+      ],
+      "ticks": 960
+    },
+    {
+      "input": "T9",
+      "notes": [
+        67,
+        62,
+        60
+      ],
+      "ticks": 960
+    },
+    {
+      "input": "1__",
+      "notes": [
+        60
+      ],
+      "ticks": 240
+    },
+    {
+      "input": "<+8>5T1.",
+      "notes": [
+        79,
+        76,
+        72
+      ],
+      "ticks": 960
+    },
+    {
+      "input": "19T,",
+      "notes": [
+        72,
+        67,
+        64
+      ],
+      "ticks": 960
+    },
+    {
+      "input": "19T858",
+      "notes": [
+        72,
+        64,
+        60,
+        55
+      ],
+      "ticks": 960
+    },
+    {
+      "input": "T18.",
+      "notes": [
+        55,
+        52,
+        48
+      ],
+      "ticks": 960
+    },
+    {
+      "input": "T38,",
+      "notes": [
+        60,
+        55,
+        52
+      ],
+      "ticks": 960
+    },
+    {
+      "input": "19T.",
+      "notes": [
+        72,
+        67,
+        64,
+        60
+      ],
+      "ticks": 960
+    },
+    {
+      "input": "T/",
+      "notes": [
+        67,
+        64,
+        60,
+        50
+      ],
+      "ticks": 960
+    },
+    {
+      "input": "T\\",
+      "notes": [
+        67,
+        64,
+        60,
+        53
+      ],
+      "ticks": 960
+    },
+    {
+      "input": "19T/",
+      "notes": [
+        72,
+        67,
+        64,
+        62
+      ],
+      "ticks": 960
+    },
+    {
+      "input": "19T\\",
+      "notes": [
+        72,
+        67,
+        64,
+        53
+      ],
+      "ticks": 960
+    },
+    {
+      "input": "<voicing=shell>T\"",
+      "notes": [
+        71,
+        64,
+        60
+      ],
+      "ticks": 960
+    },
+    {
+      "input": "<voicing=shell>T'",
+      "notes": [
+        70,
+        64,
+        60
+      ],
+      "ticks": 960
+    },
+    {
+      "input": "<voicing=shell>19T\"1.",
+      "notes": [
+        72,
+        71,
+        64,
+        60
+      ],
+      "ticks": 960
+    },
+    {
+      "input": "<voicing=shell>29T\"48.",
+      "notes": [
+        74,
+        71,
+        64,
+        53
+      ],
+      "ticks": 960
+    },
+    {
+      "input": "19_29_T1.",
+      "notes": [
+        72,
+        67,
+        64,
+        60
+      ],
+      "ticks": 480,
+      "durationTicks": 960,
+      "events": [
+        {
+          "voiceId": "soprano",
+          "startTick": 0,
+          "ticks": 480,
+          "notes": [
+            72,
+            67,
+            64
+          ]
+        },
+        {
+          "voiceId": "bass",
+          "startTick": 0,
+          "ticks": 960,
+          "notes": [
+            60
+          ]
+        },
+        {
+          "voiceId": "soprano",
+          "startTick": 480,
+          "ticks": 480,
+          "notes": [
+            74
+          ]
+        }
+      ]
+    },
+    {
+      "input": "<1=Cm>3b",
+      "notes": [
+        63
+      ],
+      "ticks": 960
+    },
+    {
+      "input": "<1=Cm>7",
+      "notes": [
+        71
+      ],
+      "ticks": 960
+    },
+    {
+      "input": "<1=Am>[7b6b3b]",
+      "notes": [
+        79,
+        77,
+        72
+      ],
+      "ticks": 960
+    },
+    {
+      "input": "4#",
+      "notes": [
+        66
+      ],
+      "ticks": 960
+    },
+    {
+      "input": "19[531]18",
+      "notes": [72],
+      "ticks": 960,
+      "durationTicks": 2880,
+      "events": [
+        {"startTick": 0, "ticks": 960, "notes": [72]},
+        {"startTick": 960, "ticks": 960, "notes": [67, 64, 60]},
+        {"startTick": 1920, "ticks": 960, "notes": [48]}
+      ]
+    },
+    {
+      "input": "<voicing=full><fifth=omit><doubling=omit>T\"",
+      "notes": [
+        71,
+        64,
+        60
+      ],
+      "ticks": 960
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "name": "tonalscript-spec",
+  "grammarVersion": "1.0",
+  "editorVersion": "0.15.118",
+  "status": "public",
+  "license": "CC0-1.0",
+  "files": [
+    {
+      "path": ".github/ISSUE_TEMPLATE/feedback.yml",
+      "sha256": "b741e95595a7c584f6f61b5c0af9f51a811c3159f42b4dd18e1993adafbd2624"
+    },
+    {
+      "path": "AI_PROMPT.md",
+      "sha256": "11317f49bfdc4fb252c7ad246973b806c0377be5b9b1c2ddbc47822f1c872772"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "sha256": "9ab684fab9bf11c409139b1e7542b90fc8f463ddae529541a2509314fb773df0"
+    },
+    {
+      "path": "LAYER_INFERENCE.md",
+      "sha256": "6b176e1ab81a14a7087a3d78258f2ee1dae4762c385ec2338910cddcea607c8f"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "MEMO_AND_TAGS.md",
+      "sha256": "90c0d1500fd524cfcb29dc45ac0c1b03614e159bddf3f41a32c96443422e8b23"
+    },
+    {
+      "path": "NOTICE.md",
+      "sha256": "0de7526d2179fc2d3c716d8c2cdfe88fde527cd1337269398623f93baf987fbb"
+    },
+    {
+      "path": "QUICKSTART.ko.md",
+      "sha256": "40a4bb96337070aab30c8ca1358f460488723935adf37a19ef22294ca3b139b2"
+    },
+    {
+      "path": "QUICKSTART.md",
+      "sha256": "a7cbc0d03db1ce6a91437bb3f198b2075797ab0228103292dceb933138da1fa4"
+    },
+    {
+      "path": "README.md",
+      "sha256": "d14ebda2e70121ea64e102216039c60a29ac9fdd9973c63c81b60ae0850ddefc"
+    },
+    {
+      "path": "SPECIFICATION.md",
+      "sha256": "2274c0127c8e58a5bc1a15458cb69ed61c2c16cc60720a85c66d2124af89c1fe"
+    },
+    {
+      "path": "TUNING_AND_TUNER.md",
+      "sha256": "bca4be3f41bebc326a40e3398153195d4f4987ee26e82d62394d47e93aebd06e"
+    },
+    {
+      "path": "UNIVERSAL_TAB_DIAGRAMS.md",
+      "sha256": "bf8f1ad163289682a315c74fb8b57ec1b275898391dad341928968b0c2434c7b"
+    },
+    {
+      "path": "UNIVERSAL_TAB_V1.md",
+      "sha256": "8854bf243548634cedd5ea5cc444900fafc7d6df521546846c574d20d6f52989"
+    },
+    {
+      "path": "ai/README.md",
+      "sha256": "ad30efe97a6c52ff9470f8352a82f0c02c39aeaac84fb9f01932e284d4448a3d"
+    },
+    {
+      "path": "ai/examples-batch.json",
+      "sha256": "55945d41ce06e06ff156e82450406ed1d60bde79a0232719a3d754ac7b394bf5"
+    },
+    {
+      "path": "ai/examples/drums.tonalscript.txt",
+      "sha256": "fb9243a9ecfe3e6a0a2b36c751bef4bc86daa03b2126f870b3dc649b2d60b217"
+    },
+    {
+      "path": "ai/examples/guitar-tab.tonalscript.txt",
+      "sha256": "3924b55355794633d8d495bd82dd60e15311deacbc88de2db9e3100bc3025377"
+    },
+    {
+      "path": "ai/examples/piano-hands.tonalscript.txt",
+      "sha256": "99cbbd73c2c833485edf8d6f8fea72423e758b331bbf43f3d9d75493935aa6a4"
+    },
+    {
+      "path": "ai/examples/sfb.tonalscript.txt",
+      "sha256": "08321b9d2257f0e1026718abc8e1b6469dc0a68d4881854c1e4847e537796a15"
+    },
+    {
+      "path": "ai/examples/soprano-lyrics.tonalscript.txt",
+      "sha256": "b3abecccc628d3fc6a729f2305468c1a686466737f647b0e5d94ec21ffd383db"
+    },
+    {
+      "path": "ai/expected.json",
+      "sha256": "b73e10ebad2042233de654ed5650fdf87c0d98450a13f9d81a90c933a99533b4"
+    },
+    {
+      "path": "conformance.json",
+      "sha256": "4cae839a54f0ffab753e0a779678c2c768efcd8d28beeb50dc403ab39a5dd5af"
+    },
+    {
+      "path": "examples/input-analysis.tonalscript.txt",
+      "sha256": "ac5452d65b4657915d5c236b59bf538025aed40c56696a188f86bd13cf60b13a"
+    },
+    {
+      "path": "examples/input-harmony.tonalscript.txt",
+      "sha256": "a8433df7a86715eb2781eaa480d5f01b7f759c698bb30abfa361dae14366e63b"
+    },
+    {
+      "path": "examples/input-keys.tonalscript.txt",
+      "sha256": "334188843edaa1abd0f9836bbcf9baa3d329d0f9fdd840379ce3d98c4ac3de49"
+    },
+    {
+      "path": "examples/input-layers.tonalscript.txt",
+      "sha256": "3bb849617a40afb23ddb8e3247b86aa2445b194b065a76bc520a8e3feadd6822"
+    },
+    {
+      "path": "examples/input-meter.tonalscript.txt",
+      "sha256": "52288dec3117738809c0fbed04071eda343eeac748db67e956744fd12ee08f7f"
+    },
+    {
+      "path": "examples/input-notes.tonalscript.txt",
+      "sha256": "9de29dccfd2fedb1184a8158b2cf10b8598160f4a2baef18a4b623772cee4d4a"
+    },
+    {
+      "path": "examples/input-octaves.tonalscript.txt",
+      "sha256": "5ba69f935fb4483fe5ff0917fc6d805a986ecbb57f9826c20c8658584c7cce3e"
+    },
+    {
+      "path": "examples/input-repeat.tonalscript.txt",
+      "sha256": "96c3eabfbcbd7f898f0c419a7e7abee1626ed7ff97c43067ca5f5e96b451c733"
+    },
+    {
+      "path": "examples/input-smart.tonalscript.txt",
+      "sha256": "182c6422b35b34cfdb3508459bb0a0915c9905cce0fd2f6cc1354839328e0245"
+    },
+    {
+      "path": "examples/input-ties.tonalscript.txt",
+      "sha256": "7612661d591297098bd0ac8c2ea2a5d5125e1d5b6cf2b13cc47d20154ea1bb54"
+    },
+    {
+      "path": "examples/input-voicing.tonalscript.txt",
+      "sha256": "f322e506953dddc08d8e46551ab0b318ba04bcf45b30a24abfbdc43731e78e72"
+    },
+    {
+      "path": "llms.txt",
+      "sha256": "d567442e383ed5b3f59472a3365bc0eeac839a927f57fa3010b2c9feb3e36e86"
+    }
+  ]
+}

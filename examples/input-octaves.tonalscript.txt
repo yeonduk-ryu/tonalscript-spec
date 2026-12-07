@@ -1,0 +1,7 @@
+Title: Octave regions
+<tempo=80> <4/4> <1=C>
+# <+8> moves everything written after it up an octave, <-8> down; <+0> returns to normal.
+# Useful for a passage that sits high or low without writing 9 / 8 on every note.
+<m1>
+<s> 1 <+8> 1 <-8> 1 <+0> 1 |
+5T1. <+8> 5T1. <-8> 5T1. <+0> 5T1. |
