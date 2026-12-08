@@ -1,10 +1,16 @@
-Title: SFB and inversions
+# SFB and inversions
 <tempo=80> <4/4> <1=C>
-# SFB writes a chord in the order you read it: Soprano – Function – Bass (5T18.).
-# Voice → Sop / Bass / 2 / 3 / 4 separates the current chord immediately. One Undo restores it.
-# 2T adds D while keeping the third E (Cadd9); 2T9 replaces the third (Csus2).
-# The soprano is the top note; the chord fills in below it. The last mark picks the bass:
-# . root   , third (first inversion)   : fifth (second inversion)   ; seventh   / second   \ fourth
+
+SFB writes a chord in the order you read it: Soprano – Function – Bass (5T18.).
+
+Voice → Sop / Bass / 2 / 3 / 4 separates the current chord immediately. One Undo restores it.
+
+2T adds D while keeping the third E (Cadd9); 2T9 replaces the third (Csus2).
+
+The soprano is the top note; the chord fills in below it. The last mark picks the bass:
+
+. root   , third (first inversion)   : fifth (second inversion)   ; seventh   / second   \ fourth
+
 <m1>
 <s> 1̇T. 1̇T, 1̇T: 1̇T’; |
 5T. 6S, 7D, 1̇T. |

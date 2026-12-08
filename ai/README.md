@@ -10,4 +10,4 @@ These short examples were written for this bundle. Download or copy a script and
 | [Drums](examples/drums.tonalscript.txt) | A kick and snare pattern in a drum lane. |
 | [SFB](examples/sfb.tonalscript.txt) | A basic T–S–D–T progression with written outer voices. |
 
-[Expected diagnostics](expected.json) give the public, machine-readable score-check summaries from the reference engine. The file names are relative to this directory. They are small test inputs, not a training corpus or a score render. In a TonalScript app checkout run `npm run --silent score:check -- --files-from publication/ai/examples-batch.json` to reproduce them.
+[Expected diagnostics](expected.json) give the public, machine-readable score-check summaries from the reference engine. The file names are relative to this directory. They are small test inputs, not a training corpus or a score render. In a TonalScript app checkout run `npm run --silent score:check -- --files-from /path/to/tonalscript-spec/ai/examples-batch.json` to reproduce them.

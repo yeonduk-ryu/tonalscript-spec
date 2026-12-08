@@ -1,6 +1,9 @@
-Title: Repeats
+# Repeats
 <tempo=96> <4/4> <1=C>
-# |: … :| repeats a passage; :|*3 plays it three times in all. || is a double bar.
-# A standalone % repeats the previous full measure of the same voice.
+
+|: … :| repeats a passage; :|*3 plays it three times in all. || is a double bar.
+
+A standalone % repeats the previous full measure of the same voice.
+
 <m1>
 <s> |: 1 2 3 4 | 5 4 3 2 :|*2 || 1--- | % |

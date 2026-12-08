@@ -8,9 +8,7 @@ Script and Score share physical course placements. Ear and Sight use the existin
 <guitar>
 <tuning=E2 A2 D3 G3 B3 E4>
 <capo=2>
-<tab>
-{-32010}- {-02210}- | {133211}- {320003}- |
-</tab>
+<tb:g1> {-32010}- {-02210}- | {133211}- {320003}- |
 ```
 
 The example sounds a whole tone above the same shapes on an uncapped guitar. Braces contain one slot per **fretted course**, in descending physical course order. A slot of `-` makes no new attack. It does not send an instruction to damp another voice or cancel its written duration. A slot of `x` plays a dead attack. A pitched ghost note uses the existing articulation notation. All skips advance time according to the existing rhythmic syntax. TAB-only cells generate pitches from their tuning. Single notes, chords, arpeggios, rests, ties and tuplets use the ordinary Script clock.
@@ -35,7 +33,7 @@ The base alphabets are case-sensitive. One combining dot U+0307 adds 12. One dia
 
 ## Physical instruments, strings and tuning
 
-Use a physical instrument tag before its TAB block. A short instrument block can extend to the end of the document. Use `</tab>` and an explicit staff such as `<g1>` or `<g2>` around multiple instruments or when returning to other music. The legacy explicitly scoped `<tab>…</tab>` continues to work.
+Put the instrument, tuning and capo above its first TAB row. The staff in `<tb:g1>` owns the fingerings on that line. Start another TAB line with its own tag, such as `<tb:g2>` for another staff. The newline ends TAB input. Existing `<tb>…</tb>` scores retain their scope when opened.
 
 | Instrument configuration | Tag | Default course layout in the instrument-led grammar |
 | --- | --- | --- |

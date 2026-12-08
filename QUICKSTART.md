@@ -1,18 +1,18 @@
 # TonalScript in five minutes
 
-This is a tested subset of TonalScript Grammar 1.0, using the editor engine at `3050c9a` (0.15.118). It documents working notation, not proposed syntax. See [the full specification](SPECIFICATION.md) for additional rules.
+This is a tested subset of TonalScript Grammar 1.0, using the editor engine at `8c24cfb` (0.16.8). It documents working notation, not proposed syntax. See [the full specification](SPECIFICATION.md) for additional rules.
 
 ## Write and play
 
 Paste this into the [TonalScript editor](https://app.tonalscript.com/editor/) in **Script**, check **Score**, then play it:
 
 ```text
-<title="Morning Steps">
+# Morning Steps
 <tempo=84> <4/4> <1=C>
 <m1>
 <s> 1 2 3 5 | 6 5 4 3 |
-<ch:s1> [C] | [Am] [F] |
-<ly:s1> 아 침 햇 살 | 창 을 열 면 |
+<ch:s1> [C] | [Am] [F] | </ch:s1>
+<ly:s1> 아 침 햇 살 | 창 을 열 면 | </ly:s1>
 ```
 
 | To write | Use |
@@ -23,7 +23,9 @@ Paste this into the [TonalScript editor](https://app.tonalscript.com/editor/) in
 | Chords on a chart | `<ch:s1> [C] [G7] \|` puts two silent chord labels on soprano staff `s1`. |
 | Sounding harmony | `[135]` sounds three pitches at once. In Soprano–Function–Bass input, `5T1.` sounds G4–E4–C4 in C major. |
 | Lyrics | `<ly:s1>` targets the soprano staff. Separate syllables with spaces and align the bar lines with the music. |
-| Other staves | Use `<rh>` and `<lh>` for piano hands, `<d>` for drums, and a `<tab>…</tab>` block for physical guitar fingerings. Start from the [checked examples](ai/README.md). |
+| Other staves | Use `<rh>` and `<lh>` for piano hands, `<d>` for drums, and a `<tb>…</tb>` block for physical guitar fingerings. Start from the [checked examples](ai/README.md). |
+
+Use Markdown headings for metadata: `# Title`, `## Subtitle`, and `### Composer`. Matching closers let chord and lyric rows wrap as shown above. Staff tags do not close. Use `<+0>` to reset an octave shift from `<+8>` or `<-8>`.
 
 ## Edit with an AI
 

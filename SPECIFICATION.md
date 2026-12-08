@@ -1,6 +1,10 @@
 # Grammar 1.0 implementation contract
 
-New documents, examples and generated output use lowercase names and staff references, `<ch>` for absolute chord labels, and `<ly>` for lyrics. Data rows follow their staff; `<ch:1>`, `<ly:s1>` and `<ly2:s1>` retain explicit targeting and verses when required. Legacy `<fn>` rows keep their functional dialect on open and Format. Musical function, key-name, drum accent and literal-text case is independent of tag case.
+New documents, examples and generated output use lowercase names and staff references, `<ch>` for absolute chord labels, and `<ly>` for lyrics. Data rows follow their staff; `<ch:1>`, `<ly:s1>` and `<ly2:s1>` retain explicit targeting and verses when required. `<fn>` rows hold functions and keep that dialect on open and Format.
+
+Data tags have two-letter names (amendment 8 December 2026): `<ch>` chord symbols, `<fn>` functions shown as Roman numerals, `<ly>` lyrics, `<tb>` TAB and `<tx>` text, each with an optional verse number (`<ly2>`) and `:` target (`<ch:s1>`, `<tb:g1>`). The former spellings `<C:s1>`, `<L>`, `<L:s1>`, `<s1-ly>` and `<tab>` are not grammar and read as plain text.
+
+Markdown-compatible text (amendment 8 December 2026, superseding `#` comments and `<tx>` blocks): a line starting with `# ` is the title, `## ` the subtitle and `### ` the composer; the first of each is used and a later one is reported. `####` or more, a `#` without a following space and `# @…` directives are not names. An untagged line is plain text, silent and off the score, unless it sits directly under a music line with no blank line between, where it continues that music. Score text is a `<tx> … </tx>` span on one line: inside a music row it marks that beat, and as a row of its own it belongs to the first measure of the music row just above. A leading `<mN>` names the measure, as in `<tx> <m5> rit. </tx>`, and `<tx:s1>` names the staff. Everything inside the span is literal and silent, tags, bars, digits and `#` included. The Score **Text** tool writes a new `<tx>` row under the note's line; editing the words on the score rewrites the span, deleting the text deletes it, and moving it on the score keeps its position within that measure. Score text is saved in MusicXML as words directions. Inside a closed `<ch>` or `<ly>` block a `#` line stays out of the chords and words. `#` keeps its meaning as a sharp inside notes and chord symbols, where it never starts a line. Native projects saved before notation revision 4 migrate once on open: a former `#` comment becomes plain text, or a `<tx> <mN> … </tx>` row if the score showed it, and `<title="…">`, `<composer="…">`, `Title:` and `Composer:` become headings. Musical function, key-name, drum accent and literal-text case is independent of tag case.
 
 Authority: the user's TonalScript manual dated 30 October 2026, followed by these 31 October, 1 November and 2 November amendments:
 
@@ -12,7 +16,7 @@ Authority: the user's TonalScript manual dated 30 October 2026, followed by thes
 6. Editor rhythm styling and optional smart-octave input generate the existing numeric/function notation; they do not introduce another pitch syntax.
 7. The latest bass correction overrides the former implicit bass octave: written digits have identical pitches on either side of the function. 5T1. = [531], 19T1. = [19531], and 19T18. = [195318].
 8. Smart octave commits real written 8/9 commands, Smart beat repeats the written rhythm, and faint inline ghost marks preview the next input format.
-9. `<+8> … </+8>` and `<-8> … </-8>` raise or lower the enclosed music by one octave. Score draws 8va above or 8vb below the staff. Closing the range restores the previous register.
+9. `<+8>` and `<-8>` raise or lower the following music of their voice by one octave, and `<+0>` returns it to the normal register (amendment, 8 December 2026). Score draws 8va above or 8vb below the staff. Octave signs never close: `</+8>` and `</-8>` are reported and change nothing.
 10. Shared-staff layers receive automatic stem directions from their roles.
 11. Minimal voicing and closest inversion basses replace fixed low-register defaults. A supplied soprano anchors downward; a supplied bass without a soprano anchors compactly upward.
 12. A written bass matching a Drop 2/3 voice supplies it once in a complete four-note voicing.
@@ -46,20 +50,23 @@ The app preserves source semantics, functional paths, spelled pitches, explicit 
 
 <1=Cm> sets the C-minor key signature. Numeric notes remain parallel-major-relative: write 3b, 6b, 7b for the natural-minor degrees. Uppercase harmonic functions still generate major chords, including D in a minor key.
 
-Write the title and composer on their own lines:
+Write the title, subtitle and composer as Markdown headings on their own lines:
 ```text
-<title="Morning Light">
-<composer="Yeon Ryu">
+# Morning Light
+## Study in C
+### Yeon Ryu
 ```
-The document fields edit these same declarations. Text in quotes is literal. Escape a quote as `\"` and a backslash as `\\`. A document without these tags uses its saved title and composer metadata. If a field appears more than once, the last valid tag is used and the editor reports the duplicate.
+The document fields edit these same headings; clearing a field removes its line. A document without headings uses its saved title and composer metadata. If a heading level appears more than once, the first is used and the editor reports the others. The older `<title="…">` and `<composer="…">` tags still read, and the next name edit rewrites them as headings.
 
 `<temperament=equal|just|pythagorean|meantone|meantone8|vallotti>` and `<concert-pitch=415>` set the whole score's TonalScript playback tuning. The defaults are equal temperament and A4 = 440 Hz. Concert pitch accepts 380–480 Hz with up to two decimals. `just` uses a fixed scale from the opening key's tonic. `meantone` uses quarter-syntonic-comma fifths; `meantone8` uses one-eighth of the syntonic comma (81:80). These meantone and Pythagorean tunings distinguish enharmonic spellings. `vallotti` is the circulating form with F–C–G–D–A–E–B narrowed by 1/6 of the Pythagorean comma and six pure fifths. Written notation and TAB use the score pitches and fingerings. Standard MIDI uses semitone note numbers. TonalScript writes the tuning settings to MusicXML metadata for its own re-import. See [Tuning and the microphone tuner](TUNING_AND_TUNER.md).
 
 Measure indices address a layer's timeline in the global meter. Tags m2 and above also create a global MusicXML system directive. The pickup and m1 remain on the first system. Time zero never creates an empty opening system. The parser retains warnings instead of rewinding an already-entered timeline.
 
-Both `<d>` and `<r>` map `1 2 3 4 5 6 7 8 9` to `k s l m h x o c r`. Use `t` for tambourine and `t̶` (or type `t−`) for a muted tambourine. Saved older projects migrate their Rhythm shortcuts on open. Rhythm revision 17 uses the ascending low/mid/high tom order; earlier numeric 3/5 are preserved as h/l. When copying old plain text, replace the former tom digits 3/5 with h/l to retain their sounds. When copying old plain text, use `t̶` for the former muted `x`, and `c r x o` for the former Rhythm digits `6 7 8 9`.
+Both `<d>` and `<r>` map `1 2 3 4 5 6 7 8 9` to `k s x l m h c r o`. Use `t` for tambourine and `t̶` (or type `t−`) for a muted tambourine. Saved older projects migrate their Rhythm shortcuts on open. Rhythm revision 17 uses the ascending low/mid/high tom order; earlier numeric 3/5 are preserved as h/l. When copying old plain text, replace the former tom digits 3/5 with h/l to retain their sounds. When copying old plain text, use `t̶` for the former muted `x`, and `c r x o` for the former Rhythm digits `6 7 8 9`.
 
 On a drum or percussion row, put the measure tag before the first hit or rest of the matching bar, as in `<d> k s k s | <m2> k s k s |`. It starts a new system at that bar while keeping the written rhythm timeline. The same Score and Script measure controls can write or remove it.
+
+A drum or rhythm row may continue on the next lines: `<d> k x s x |` followed by `k k s x |` is one row of two bars. A continuation line holds only drum keys, holds, rests and barlines; a line without a barline must be single keys, so a word such as `rock` stays a memo. A blank line, prose or another staff ends the row. Staff tags never close, so `</d>` at the end is reported and read as nothing.
 
 A layer's initial <m0> starts its pickup at tick zero. The first following barline or positive measure tag ends it; a pickup-only document may end there. Its actual event length defines the pickup duration. The global pickup length is the longest marked layer's pickup, and full measure n begins at pickupTicks + (n - 1) × meterTicks. Equal pickup layers need no filler rests. Different pickup lengths produce a notice and trailing rest gaps in shorter layers. A layer without m0 starts at m1. Late m0 tags do not rewind existing music. Empty and meter-length-or-longer pickups produce notices.
 
@@ -75,7 +82,8 @@ layer-tag        = "<", staff-ref, ".", positive-integer, ">" ;
 lyric-tag        = "<", "ly", [ positive-integer ], [ ":", lyric-target ], ">" ;
 lyric-target     = staff-ref | "d" | "r" ;
 chord-tag        = "<ch", [ ":", staff-ref ], ">" ;
-legacy-chord-tag = "<fn", [ ":", staff-ref ], ">" ;
+function-tag     = "<fn", [ ":", staff-ref ], ">" ;
+tab-tag          = "<tb", [ ":", staff-ref ], ">" ;
 instrument-tag   = "<guitar>" | "<piano>" | "<drum>" ;
 tuning-tag       = "<tuning:", staff-ref, "=", open-pitch, { " ", open-pitch }, ">" ;
 open-pitch       = pitch-name-with-octave ;
@@ -84,7 +92,7 @@ nonzero-digit    = "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
 digit            = "0" | nonzero-digit ;
 ~~~
 
-New generic voices default to `<1>`, `<2>`, `<3>` … . No `<v>` voice alias is added. A standalone instrument declaration goes between the measure header and its staff: `<m1>`, `<guitar>`, `<g>` on separate lines. `<g>` is guitar/TAB, `<p>` selects a piano grand staff with independent `<rh>` / `<lh>` hands, and `<d>` selects drum notation. Numeric `<2>` keeps its historical bass-clef default; clef changes remain explicit.
+New generic voices default to `<1>`, `<2>`, `<3>` … . No `<v>` voice alias is added. A standalone instrument declaration goes between the measure header and its staff: `<m1>`, `<guitar>`, `<g>` on separate lines. `<g>` is guitar/TAB, `<p>` selects a piano grand staff with independent `<rh>` / `<lh>` hands, and `<d>` selects drum notation. Numbered voices `<1>`, `<2>`, `<3>` … always default to a treble clef and appear in number order; use `<b>` or `<lh>` for a bass staff, and clef changes remain explicit.
 
 `<audio1>`, `<audio2>`, and `<audio3>` mark numbered staves generated from audio. They use the next free numbered staff IDs. `<audio2>` and `<2>` select the same staff, and `<audio2.2>` selects its second layer. Older `<audio:2>` tags remain readable and are converted on open. To assign a sound, write `<audio2> <guitar>` and change the instrument tag as needed. Apple Speech lyrics use the generated staff as their target, for example `<ly:audio1> sung words`. For a mixed recording, **Keep accompaniment** places the remaining detected notes on editable staves alongside the lyric-bearing melody. These staves are grouped by timing. The original recording is available in the Audio tab.
 
@@ -94,13 +102,11 @@ New generic voices default to `<1>`, `<2>`, `<3>` … . No `<v>` voice alias is 
 
 [Universal TAB Grammar v1.0](UNIVERSAL_TAB_V1.md) defines physical instrument declarations, open basses, paired courses and source-owned fingering.
 
-Open **Script Pages → TAB → New TAB** to write or edit a `<tab>…</tab>` block. The page edits the same document. The `123` and `cde` controls switch between relative and absolute notation, including TAB. Score TAB appearance is an independent setting.
+Open **Script Pages → TAB → New TAB** to write or edit a `<tb:g1>` row. The page edits the same document. The `123` and `cde` controls switch between relative and absolute notation, including TAB. Score TAB appearance is an independent setting.
 
 ```text
 <tempo=80> <4/4> <1=C>
-<tab>
-<g1> {-dcaba}--- | {-accba}--- | {bddcbb}--- | {dcaaad}--- |
-</tab>
+<tb:g1> {-dcaba}--- | {-accba}--- | {bddcbb}--- | {dcaaad}--- |
 ```
 
 - A shape lists courses N through 1. In **123**, `0123456789AB` names frets 0–11. In **CDE**, `abcdefghiklm` names the same frets. In either alphabet U+0307 adds 12 and U+0308 adds 24. The highest writable fret is 24 (`0̈` or `ä`). NFC and NFD spellings are accepted. Letter case matters.
@@ -123,15 +129,19 @@ Automatic fingering remains a separate concern. Path-based dynamic programming a
 
 Portable text supports `<voicing=full>`, `<voicing=off>` and the legacy `<voicing=shell>`. Tone options are `<fifth=omit>` or `<fifth=keep>`, `<doubling=omit>` or `<doubling=allow>`, and `<third=omit>` for power-chord voicing. Text export writes the active settings, and the editor loads those settings when the file is opened.
 
-An annotated Text export can end with a reserved comment block between `# @tonalscript-data 1` and `# @end-tonalscript-data`. The file reader restores note-bound expressions, TAB fingerings and imported drum performance from it. The preceding music retains its usual script syntax. The block is generated when saving and is not shown in the score editor.
+An annotated Text export can end with a reserved data block between `# @tonalscript-data 1` and `# @end-tonalscript-data`. The file reader restores note-bound expressions, TAB fingerings and imported drum performance from it. The preceding music retains its usual script syntax. The block is generated when saving and is not shown in the score editor.
 
 `<ch> C | F | G |` is silent absolute chord data, not a performed voice. Put it after the intended staff; `<ch:1>` gives an explicit target when context is ambiguous. `<ly>` follows the same staff context, and `<ly2:1>` selects verse 2 explicitly. The uppercase bracket token `[Cmin]` in a sounding staff is a different role from a chart label. Lowercase `[gec]` remains a literal note voicing.
 
-In 4/4, `<ch> [C] [G] |` spaces the two chords evenly. Write `<ch> [C] - - [G] |` to start G on beat four. A standalone hyphen marks a beat without a new chord. It holds the preceding chord within the bar, or leaves the opening beat empty if there is no preceding chord in that bar. The beat unit follows the meter denominator. For positions between beats, Chords / Lyrics accepts a fraction such as `2+1/2:[G]`. These forms are silent chart data.
+In 4/4, `<ch> [C] [G] |` spaces the two chords evenly: a bar of chords alone divides the bar. As soon as a bar has a hold, a rest or a rhythm mark, it reads with the same rhythm as note and drum script (amendment 8 December 2026, superseding beat slots that followed the meter denominator): an unmarked chord lasts a quarter note, each standalone `-` holds the preceding chord one more quarter, and `0` is a quarter rest. `<ch> [C] [G/B] - - |` is a quarter C and a dotted-half G/B; `<ch> 0 [G] - - |` rests on beat one. The quarter unit holds in every meter, so in 6/8 `<ch> [C] [G] - |` is a quarter C and a half G. A bar that runs past the meter is reported. For positions between beats, Chords / Lyrics accepts a fraction such as `2+1/2:[G]`. These forms are silent chart data.
 
-For fractional timing, use written rhythm and rests. In 3/4, `<ch> [C] - 0̲[G̲] |` holds C across the first two quarter-note beats, rests for an eighth note, then places G on the second half of beat three. In a row using explicit duration marks or rests, unmarked chords and standalone holds each count one quarter note. Write the dot outside the brackets, as in `[C̲]'` for a dotted eighth.
+For fractional timing, use written rhythm and rests. In 3/4, `<ch> [C] - 0̲[G̲] |` holds C across the first two quarter-note beats, rests for an eighth note, then places G on the second half of beat three. As above, unmarked chords and standalone holds each count one quarter note. Write the dot outside the brackets, as in `[C̲]'` for a dotted eighth.
 
-Legacy `<fn> T | S | D |` retains function interpretation: in C, its D labels G, while `<ch> D` labels D major. Do not rename a legacy function row to `<ch>` without converting its meaning. Bare legacy data tags followed by prose or literal tag examples remain protected text; use an explicit target for an unfinished or invalid chord draft.
+Every chord row the app writes (automatic stamps, score chord edits, Chords / lyrics page saves and MusicXML import) uses these written forms, one bar per row: even spacing (`[C] [G]`) or the shared rhythm (`[C] [G/B] - -`, `0 [G/D] - -`, `[C_] [G_] [F] - -`). It never writes `@offset:` positions; adding a chord rewrites only that bar and keeps every other chord at its own beat. A `·` is an explicit omission that also hides a chord written for the same beat in another row. It takes the same rhythm marks as a chord or `0` (`·_`, `·__`, `·'`), so `[C_] ·_ [G] -` hides the off-beat eighth in place; `0` is a rest. A plain `.` is not an omission (it belongs to function syntax, as in `T1'.`). A dotted value keeps its dot outside the bracket, as in `[C]'`. One case has no written form and keeps `@offset:`: a functional `<fn>` chord off the even grid (a hyphen extends a function there, so function rows have no hold rhythm). An older `@offset:` row still reads, and is rewritten in these forms when the app next adds a chord to it.
+
+Closed data blocks (amendment 8 December 2026): a chord or lyric tag closed with the same name and a slash is a block, for example `<ly:s1> … </ly:s1>`, `<ly2:s1> … </ly2:s1>` or `<ch> … </ch>`. The lines between the tags read as one continuous row, so a long lyric or chart may wrap; `<ly:s1> Bright stars` + `shine on | </ly:s1>` is the same row as `<ly:s1> Bright stars shine on |`. The closer may end a line or stand on its own line. A block ends at its closer and before any later chord or lyric row; a data tag without its closer keeps its single line, as before. The main script shows a closed block as a Chords / lyrics link, and Script pages edits it. **Keep in page** writes the closer and **Show in Main** removes it, joining the block into one visible row. Chord names stamped automatically from function input are written the same way, one closed row per bar (`<ch:1> <m1> [C] [G] - - | </ch:1>`), and adjacent closed chord and lyric rows show in Main as one link. A chord or lyric row stays on its page only through its closer; hidden links saved by older projects are ignored, so such a row opens visible in Main. Only TAB, chord and lyric rows fold this way: staff tags (`<s1>`, `<rh>`, `<d>` …) never close, and a staff closer such as `</d>` is reported and read as nothing. A chord or lyric closer without its own opening row is reported the same way. Staves are kept on the Voices page as a view setting (Keep in page), which never writes the source. `<tb> … </tb>` keeps its own TAB block rules; octave signs never close.
+
+`<fn> T | S | D |` keeps function interpretation: in C, its D labels G, while `<ch> D` labels D major. Do not rename a function row to `<ch>` without converting its meaning. The two rows say the same harmony in two notations, and the score shows each in its own: a `<ch>` row as chord symbols above the staff, a `<fn>` row as Roman numerals below the bottom staff (`<fn> D T` in C shows V and I, not G and C), whatever the global chord and Roman switches say. A function-row numeral is that row's chord: clicking it edits the row, and the notes view hides it like other chart rows. Bare legacy data tags followed by prose or literal tag examples remain protected text; use an explicit target for an unfinished or invalid chord draft.
 
 A number inside a staff reference indexes the staves of that role. `S` and `S1` refer to the same staff. A bare staff tag such as `<s2>` selects that staff's first layer. A dot selects a layer within the staff. `<s2.2>` selects layer 2 and `<s2.1>` selects the same layer as `<s2>`. In `<ly2:s2>`, the first 2 indexes the lyric verses and the second 2 indexes the soprano staves. Omitting the verse number selects verse 1. Omitting the lyric target uses the preceding music line.
 
@@ -216,9 +226,10 @@ is released.
 The Play mode `v` selector appends one `v`. The `V` pad or **Shift+V**
 selects the two-letter suffix `vv` for a fully diminished seventh. Both
 choices stay active across chords. Press the active choice again to clear
-it. For example, `V` then `D` gives the same SFB token as typing `Dvv`
-directly into Script, displayed as `D̸v`. Uppercase `V` is a performance
-shortcut. The Script suffix is lowercase `vv`.
+it. In Script, type `DV` or `Dvv` for the same chord. Both normalize to
+`D̸v`, and ASCII export writes `Dvv`. Uppercase `V` acts as a suffix
+after a function. The Play mode selector applies that same suffix to
+successive functions.
 
 An active `V` supplies the diminished seventh. The separate `'` or `"`
 selector resumes when `V` is cleared. Written SFB uses either `vv` or an
@@ -340,7 +351,7 @@ Smart octave is an optional input assist for new standalone melody digits, scope
 
 Smart beat copies the previous numeric note/rest's written rhythm, dotted flag and trailing hyphens in the same layer. It does not inherit tie, accidental or pitch marks. It writes the same modifiers into new melody, rest and SFB outer-note atoms, including compound bass groups. A fresh automatic duration is replaced by the first explicit duration command, then normal commands accumulate. Pasted groups, existing selections, chord and tuplet input remain literal.
 
-The register inside an octave region is absolute (+1 or −1). A matching closer restores the surrounding register. An unclosed range stays in its own voice. When that voice has music and another voice begins, the editor asks for the missing closer. A legacy unpaired preamble before the first voice or switch sequence with an explicit `<+0>` or `<-0>` reset retains its previous register assignments. Numeric atoms and functional realizations are transposed once after ordinary pitch/voicing calculation. Their spelling, rhythm, function path and source tags remain stored. Rests do not transpose. Playback and MusicXML use the resulting pitches. Score writes the corresponding 8va/8vb line at the affected notes. A positive register uses a MusicXML downward display shift and a negative register uses an upward display shift. [MusicXML octave-shift](https://www.w3.org/2021/06/musicxml40/musicxml-reference/elements/octave-shift/) Smart octave follows the written contour; the region uniformly adds its own offset.
+The register set by an octave sign is absolute (+1, −1 or 0) and belongs to the voice where it is written. It lasts until the next sign in that voice: `<+0>` (or `<-0>`) returns to the normal register, and another `<+8>` or `<-8>` replaces it. Signs never stack, and no closing tag is needed. A sign written before the first voice tag is the default for every voice until that voice writes its own sign. `</+8>` and `</-8>` are not octave grammar: they are reported and change nothing. Numeric atoms and functional realizations are transposed once after ordinary pitch/voicing calculation. Their spelling, rhythm, function path and source tags remain stored. Rests do not transpose. Playback and MusicXML use the resulting pitches. Score writes the corresponding 8va/8vb line at the affected notes. A positive register uses a MusicXML downward display shift and a negative register uses an upward display shift. [MusicXML octave-shift](https://www.w3.org/2021/06/musicxml40/musicxml-reference/elements/octave-shift/) Smart octave follows the written contour; the region uniformly adds its own offset.
 
 Shared-staff layer stems are chosen per measure from the active lanes. Soprano/bass use up/down; other outer layers follow layer order. A middle layer uses mean pitch against the staff's middle line for its clef. The direction remains stable within a measure and across a split/tied fragment's voice identity. Rests and whole notes do not receive stems. No additional keyboard stem syntax is introduced.
 
@@ -392,7 +403,7 @@ Remove the on-screen input keypad and export-format selector. Templates, Input e
 
 ## Script expression syntax
 
-A lyric line starts with `<ly>` and follows the preceding music line. Use `<ly:s2>` to attach to the latest preceding line with attacks in S2, or `<ly2:s2>` for its second verse. `<ly:d>` and `<ly:r>` label drums and percussion, including sticking such as `R L R L`.
+A lyric line starts with `<ly>` and follows the preceding music line. Closed with `</ly>` (or `</ly:s2>` for `<ly:s2>`), it may continue over several lines as one row. Use `<ly:s2>` to attach to the latest preceding line with attacks in S2, or `<ly2:s2>` for its second verse. `<ly:d>` and `<ly:r>` label drums and percussion, including sticking such as `R L R L`.
 
 The script holds melody, rhythm and harmony. Opening older documents removes their script articulation delimiters. The counted repeat spelling is `:|*N`. Import preserves repeat stars, lyric skip markers and stars in metadata/comments. Legacy `:|xN` is also accepted.
 
@@ -403,7 +414,7 @@ MusicXML expression marks stay attached to score events and are stored in the pr
 The numeric script is relative (degrees of the key); the note script is absolute. They translate into each other.
 
 - Notes are lowercase `c d e f g a h`; `h` is B. Bare letters follow the current key signature. In E major, `e f g` writes E–F♯–G♯. Use `♮` to write a natural, for example `f♮`. Written `#` and `b` specify the absolute sharp or flat spelling. Octave `8`/`9`, rhythm `_` `'`, tie `~` and holds `-` work exactly as with numbers.
-- T, S and D are not typed in the note script. A function is written as a chord symbol in brackets with an international root: `[C] [Cm] [Cdim] [Caug] [Csus2] [Csus4] [Cmaj7] [C7] [Cm7] [Cm7b5] [Cdim7] [C7sus4]` (also `[Cmmaj7]`, `[C7sus2]`), e.g. `[Bbmaj7]`, `[F#m]`. Long spellings are accepted with the same meaning: `maj` = nothing (`[Cmaj]` = `[C]`), `min` = `m` (`[Cmin]`, `[Cmin7]`, `[Cmin7b5]`, `[Cminmaj7]`); `maj7` stays the major seventh. Equivalent suffixes include `min7` / `-7` → `m7`, `M7` / `Δ7` / `^7` → `maj7`, `min7b5` / `ø7` / `h7` → `m7b5`, and `°7` / `o7` → `dim7`. Accepted source spellings survive typing, paste, Undo, view changes and project save/reopen. The explicit Format command may canonicalize a recognized chord token; ordinary input does not. This preserves its pitches and voicing, and never rewrites literal lyric text. Uppercase after `[` means a chord symbol; lowercase means literal notes (`[gec]`).
+- T, S and D are not typed in the note script. A function is written as a chord symbol in brackets with an international root: `[C] [Cm] [Cdim] [Caug] [Csus2] [Csus4] [Cmaj7] [C7] [Cm7] [Cm7b5] [Cdim7] [C7sus4]` (also `[Cmmaj7]`, `[C7sus2]`), e.g. `[Bbmaj7]`, `[F#m]`. Long spellings are accepted with the same meaning: `maj` = nothing (`[Cmaj]` = `[C]`), `min` = `m` (`[Cmin]`, `[Cmin7]`, `[Cmin7b5]`, `[Cminmaj7]`); `maj7` stays the major seventh. Equivalent suffixes include `min7` / `-7` → `m7`, `M7` / `Δ7` / `△7` / `^7` → `maj7`, `min7b5` / `ø7` / `h7` → `m7b5`, and `°7` / `o7` → `dim7`. Accepted source spellings survive typing, paste, Undo, view changes and project save/reopen. Format Bars preserves the author’s spelling, as do the score and chord chart. This preserves its pitches and voicing, and never rewrites literal lyric text. Uppercase after `[` means a chord symbol; lowercase means literal notes (`[gec]`).
 - `[C/E]` asks the engine for that bass (the terminator `,`); `/` and `\` figures appear as `[C/D]` and `[C/F]`. Letters written against the bracket are the soprano and bass: `e9[C]c8` = `39T18.`. A letter typed right after `]` becomes the bass; leave a space for a new melody note. Drop voicings show as `[C drop2]` / `[C drop3]`. Function rhythm follows the bracket: `[C]_`.
 - Untouched chords keep their original function path. A new or edited symbol takes the conventional path for the key (Tp, Sp, Dp, DD, tP, DP, Dg, …), otherwise the shortest path of up to three letters with the same spelling; a chord with no path is refused with a hint to write its notes.
 - Harmonies with compound soprano/bass rhythms, ties or no standard chord name still show as literal notes.
@@ -431,3 +442,10 @@ An unqualified function with a written soprano uses root-relative spelling to co
 ## Hybrid memo document amendment — 20 November 2026
 
 User documents apply the boundaries in [Memo and tagged music documents](MEMO_AND_TAGS.md). Untagged memo text is literal and silent; musical staff/measure paragraphs, settings and silent chord/lyric data retain distinct scopes. Numeric/letter conversion and bar formatting preserve memo blocks. Native projects mark these semantics with `sourceMode: "tagged"`; the legacy musical-fragment API remains available to internal transformations.
+
+### Chord names in chord charts and instruments
+
+- The `<ch>` chart recognizes the [Strudel default chord-symbol vocabulary](https://strudel.cc/understand/voicings/#the-default-dictionary) with the TonalScript major-added-sixth exception. Case matters: `CM7` is major seventh, `Cm7` is minor seventh. Strudel pattern syntax and custom voicing dictionaries are not imported. The picker can copy supported root-position names such as `C^7`; it does not strip an authored slash bass for export.
+- `C6` and the same major-added-sixth quality on other roots are not valid chord symbols. An automatic readout of C–E–G–A over C is `Am7/C`, the inversion of `Tp'` in C major. The automatic reader does not offer `C6` or any alternate harmonic interpretation.
+- The keyboard and fretboard share the same detector. Standard and Jazz spelling choices change only the label. An authored spelling such as `C^7` or `CM7` is kept. **Add to score** writes one label at the current position when it is empty, without inserting or replacing notes.
+- Chart-only extensions use explicit accompaniment generation when they do not have a supported four-voice function. Tone sets are TonalScript interpretations, not a promise of matching Strudel's exact register or voicing.

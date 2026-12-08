@@ -8,8 +8,8 @@ TonalScript is a text notation for writing, editing and playing music. The same 
 <tempo=84> <4/4> <1=C>
 <m1>
 <s> 1 2 3 5 | 6 5 4 3 |
-<ch:s1> [C] | [Am] [F] |
-<ly:s1> 아 침 햇 살 | 창 을 열 면 |
+<ch:s1> [C] | [Am] [F] | </ch:s1>
+<ly:s1> 아 침 햇 살 | 창 을 열 면 | </ly:s1>
 ```
 
 ## Work with AI
@@ -20,7 +20,7 @@ Give any assistant the [AI authoring prompt](AI_PROMPT.md) or point a tool at [l
 - [Five verified first scores](ai/README.md) with machine-readable expected diagnostics
 - [Examples](examples/), [SFB conformance cases](conformance.json), and [file manifest](manifest.json)
 
-Reference behavior was checked against TonalScript 0.15.118. Report the editor version if you find behavior that differs from the specification.
+Reference behavior was checked against TonalScript 0.16.8. Report the editor version if you find behavior that differs from the specification.
 
 ## Feedback · 의견 보내기
 

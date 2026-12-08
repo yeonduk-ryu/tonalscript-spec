@@ -1,13 +1,21 @@
-Title: First Notes
+# First Notes
 <tempo=80> <4/4> <1=C>
-# In 123 view, type scale degrees 1–7. In C major, 1 is C4 and 7 is B4.
-# Spaces separate notes, | ends a measure, and 0 is a rest.
+
+In 123 view, type scale degrees 1–7. In C major, 1 is C4 and 7 is B4.
+
+Spaces separate notes, | ends a measure, and 0 is a rest.
+
 <m1>
 <s> 1 2 3 4 | 5 6 7 1̇ |
 1̇ 7 6 5 | 4 3 2 1 |
 
-# Type 19 for an octave up (shown as 1̇) or 18 for an octave down (shown as 1̣).
-# Type # to raise a note or b to lower it by one semitone. 4# appears as 4̸.
+Type 19 for an octave up (shown as 1̇) or 18 for an octave down (shown as 1̣).
+
+Type # to raise a note or b to lower it by one semitone. 4# appears as 4̸.
+
 <s> 1̣ 1 1̇ 0 | 4̸ 5 7̶ 6 |
-# In 123, change the first note of bar 6 from 4̸ to 4. The score changes F♯ to F.
-# Switch to cde to see the edited note written as f.
+
+In 123, change the first note of bar 6 from 4̸ to 4. The score changes F♯ to F.
+
+Switch to cde to see the edited note written as f.
+

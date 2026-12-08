@@ -1,7 +1,10 @@
-Title: Smart voicing
+# Smart voicing
 <tempo=80> <4/4> <1=C> <voicing=full> <fifth=omit> <doubling=omit>
-# Smart voicing uses independent fifth and doubling options. Written outer notes and required chord tones stay protected.
-# Smart voicing connects the chords by the smallest movement; written outer notes stay fixed.
+
+Smart voicing uses independent fifth and doubling options. Written outer notes and required chord tones stay protected.
+
+Smart voicing connects the chords by the smallest movement; written outer notes stay fixed.
+
 <m1>
 <s> T” S” D’ T” |
 1̇T”1. 5T”1̣. 1̇Ṭ”7̣; 2̇T”4̣. |

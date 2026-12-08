@@ -1,8 +1,12 @@
-Title: Voicing
+# Voicing
 <tempo=80> <4/4> <1=C>
-# 8 / 88 after a function drop the 2nd / 3rd voice an octave (drop 2, drop 3): 19T8, 19T88.
-# A written bass fixes the register: T18. puts C3 in the bass, T38, starts the chord from E3.
-# <voicing=full> connects chords; <fifth=omit> and <doubling=omit> control optional tones independently.
+
+8 / 88 after a function drop the 2nd / 3rd voice an octave (drop 2, drop 3): 19T8, 19T88.
+
+A written bass fixes the register: T18. puts C3 in the bass, T38, starts the chord from E3.
+
+<voicing=full> connects chords; <fifth=omit> and <doubling=omit> control optional tones independently.
+
 <m1>
-<s> T 1̇T, 1̇Ṭ5̣ 1̇T̤3̣ |
+<s> T 1̇T, 1̇Ṭ5̣ 1̇T3̣, |
 T1̣. T3̣, 5̲6̲T1. 1̲̇T 0̲ |

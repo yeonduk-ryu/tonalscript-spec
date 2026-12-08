@@ -1,8 +1,8 @@
-<title="Open Strings">
+# Open Strings
 <tempo=84> <4/4> <1=C>
 <m1>
 <guitar>
 <tuning=E2 A2 D3 G3 B3 E4>
-<tab>
+<tb>
 <g1> {-32010}--- |
-</tab>
+</tb>

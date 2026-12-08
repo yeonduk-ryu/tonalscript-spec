@@ -1,4 +1,4 @@
-<title="Two Hands">
+# Two Hands
 <tempo=84> <4/4> <1=C>
 <m1>
 <piano>
